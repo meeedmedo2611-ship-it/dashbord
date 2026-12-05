@@ -14,7 +14,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - run: mkdir -p www && cp index.html www/
+      - run: mkdir -p www && cp "index (7).html" www/index.html
       - run: npm install
       - run: npm run prep
       - run: npx cap add android
