@@ -7,6 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version: 20
@@ -14,7 +16,12 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - run: mkdir -p www && cp "index (7).html" www/index.html
+      - name: Use newest uploaded html
+        run: |
+          mkdir -p www
+          f=$(git -c core.quotepath=off log --diff-filter=AMR --name-only --format= -- ':(glob)*.html' | while read -r p; do if [ -f "$p" ]; then echo "$p"; fi; done | head -n 1)
+          echo "Using: $f"
+          cp "$f" www/index.html
       - run: npm install
       - run: npm run prep
       - run: npx cap add android
