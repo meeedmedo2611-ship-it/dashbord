@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة الموارد البشرية - XO</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="xlsx.full.min.js"></script>
+<style>
+:root{--bg:#f3f2f0;--card:#fff;--ink:#1d1b1a;--mut:#69645f;--line:#e2dfda;--ac:#b3262d;--p:#475569;--ok:#1b7a4b;--wr:#9a6700;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131211;--card:#1d1b1a;--ink:#efece8;--mut:#a8a29c;--line:#352f2b;--ac:#ef6a70;--p:#94a3b8;--ok:#5fcf90;--wr:#e3b341;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#131211;--card:#1d1b1a;--ink:#efece8;--mut:#a8a29c;--line:#352f2b;--ac:#ef6a70;--p:#94a3b8;--ok:#5fcf90;--wr:#e3b341;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,Tahoma,sans-serif;line-height:1.6;font-size:15px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:860px;margin:0 auto;padding:14px 12px 40px}
+h1{font-size:21px;margin:4px 0 2px}h2{font-size:16px;margin:18px 2px 8px}.sub,.hint{color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.btn{font:inherit;font-weight:600;font-size:14px;padding:10px 12px;border:1px solid var(--ac);background:var(--ac);color:#fff;border-radius:9px;cursor:pointer;flex:1 1 30%}.btn.o{background:transparent;color:var(--ac)}
+.up input{display:none}.up{text-align:center}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mut);flex:1 1 30%;min-width:0}
+select{font:inherit;font-size:14px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kp div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 2px;text-align:center;font-size:11px;color:var(--mut);min-width:0;overflow:hidden}.kp b{display:block;font-size:17px;line-height:1.35;color:var(--ink)}
+.kp div.hl b{color:var(--ac)}
+.cr{display:flex;align-items:center;gap:6px;margin:5px 0;font-size:12px}.cr .n{width:104px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cr .b{flex:1;height:9px;border-radius:5px;background:var(--line);overflow:hidden}.cr .b i{display:block;height:100%;background:var(--ac)}.cr .b i.p{background:var(--p)}.cr .v{min-width:56px;text-align:left;font-weight:700;white-space:nowrap}
+.dn{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.dn i{width:92px;height:92px;border-radius:50%;position:relative;flex:none}.dn i::after{content:attr(data-v);position:absolute;inset:14px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700}.lg{font-size:12px;flex:1;min-width:120px}.lg span{display:block}.lg em{display:inline-block;width:10px;height:10px;border-radius:2px;margin-left:6px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,td{padding:7px 8px;text-align:center;border-bottom:1px solid var(--line)}th{font-weight:600;color:var(--mut);font-size:12px}td:first-child,th:first-child{text-align:right}
+.top{background:rgba(179,38,45,.08);border-radius:8px;padding:6px 10px;margin:5px 0;font-size:13px}.demo{background:#fff3cd;color:#664d03;border-radius:8px;padding:6px 10px;font-size:13px;margin-bottom:10px}
+[hidden]{display:none!important}
+</style>
+<style>
+#out table,#rep table{white-space:normal}.st{display:inline-block;border-radius:20px;padding:1px 9px;font-size:12px;font-weight:700;border:1px solid currentColor;white-space:nowrap}.s0{color:var(--ok)}.s1{color:var(--wr)}.s2{color:var(--ac)}.sx{color:var(--mut)}
+textarea{width:100%;box-sizing:border-box;min-height:90px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.th{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin:5px 0;align-items:center}.th input{width:70px;font:inherit;padding:4px}
+@media print{:root,:root:not([data-theme="light"]){--bg:#fff;--card:#fff;--ink:#000;--mut:#555;--line:#ccc;--ac:#b3262d;--ok:#1b7a4b;--wr:#9a6700}.np{display:none!important}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>لوحة الموارد البشرية — XO</h1>
+<p class="sub np">سطر لكل فرع أو قسم. ارفع ملف واحد لكل الفروع، أو ملف لكل فرع.</p>
+<div class="card np">
+<div class="row"><label class="btn up"><input type="file" id="f" accept=".xlsx,.xlsm,.xls" multiple><span>رفع ملفات الفروع</span></label>
+<button class="btn o" id="tp">تحميل الجدول الفاضي</button><button class="btn o" id="clr">مسح البيانات</button></div>
+<p id="msg" class="hint" style="margin:8px 0 0">فيك تختار عدة ملفات مرة وحدة.</p></div>
+<div id="res" hidden>
+<div class="card np"><div class="row">
+<label class="f">الشق<select id="fs"><option value="">الكل</option><option>الشركة الأم</option><option>الفروع</option></select></label>
+<label class="f">الفرع / القسم<select id="fu"></select></label>
+<label class="f">الشهر<select id="fp"></select></label></div></div>
+<div class="row np" style="margin-bottom:10px"><button class="btn" id="rb"></button></div>
+<div id="out"></div><div id="rep" hidden></div>
+</div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const N=s=>String(s==null?'':s).replace(/\s+/g,' ').trim();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f1=x=>(Math.round(x*10)/10).toLocaleString('en-US');
+const digits=s=>N(s).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632);
+/* key, header, kind, aliases */
+const F=[['mo','الشهر','m'],['u','الفرع','t',['الجهة','القسم','Department']],['seg','الشق','t'],['city','المدينة','t'],
+['male','ذكور','n'],['female','إناث','n',['اناث']],['count','العدد','n',['عدد الموظفين','اعداد الموظفين']],['hi','تعيينات','n',['التعيينات']],['rs','استقالات','n',['الاستقالات']],
+['sal','الرواتب','n',['كتلة الرواتب']],['tr','المواصلات','n'],['lc','عدد السلف','n'],['lv','قيمة السلف','n'],
+['an','إجازة سنوية (يوم)','n'],['hr','إجازة ساعية (ساعة)','h'],['ju','إذن مبرر (يوم)','n'],['sk','إجازة مرضية (يوم)','n'],['un','بدون راتب (يوم)','n'],['be','إجازة وفاة (يوم)','n'],['sd','إجازة دراسية (يوم)','n'],['mr','إجازة زواج (يوم)','n'],['mt','إجازة أمومة (يوم)','n'],['pt','إجازة أبوة (يوم)','n'],
+['ot','ساعات إضافية','h'],['ee','خروج مبكر (ساعة)','h'],['la','تأخير (ساعة)','h']];
+const LV=['an','ju','sk','un','be','sd','mr','mt','pt'];
+const LBL=Object.fromEntries(F.map(x=>[x[0],x[1]]));
+const norm=s=>N(s).replace(/[أإآ]/g,'ا');
+let ROWS=new Map(),warn=[],open=false,notes='';
+function month(c){
+  if(!c||c.v==null||c.v==='')return '';
+  if(typeof c.v==='number'){if(c.v<20000)return '';const d=new Date(Math.round((c.v-25569)*864e5));return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')}
+  const s=digits(c.v);let m=/^(\d{4})[-\/.](\d{1,2})/.exec(s);if(m)return m[1]+'-'+m[2].padStart(2,'0');
+  m=/(\d{1,2})[-\/.](\d{4})$/.exec(s);return m?m[2]+'-'+m[1].padStart(2,'0'):'';
+}
+/* returns null = empty (no data), NaN = unreadable */
+function value(c,kind){
+  if(!c||c.v==null||N(c.v)==='')return null;
+  if(typeof c.v==='number'){const z=String(c.z||'');return kind==='h'&&/h|:/i.test(z)?c.v*24:c.v}
+  const s=digits(c.v).replace(/,/g,'');
+  if(kind==='h'){const m=/^(?:(\d+)\s*days?,?\s*)?(\d+):(\d{1,2})(?::\d{1,2})?$/.exec(s);if(m)return (+m[1]||0)*24+ +m[2]+ +m[3]/60}
+  return /^-?\d+(\.\d+)?$/.test(s)?+s:NaN;
+}
+const segOf=(u,s)=>{if(/ام|أم/.test(s)&&!/فرع|فروع/.test(s))return'الشركة الأم';if(/فرع|فروع/.test(s))return'الفروع';return /مستودع|مكتب|محاسب|تصميم|موارد|تقنية|عمليات|قانون|مدعوم|warehouse|office|\bHR\b|\bIT\b/i.test(u)?'الشركة الأم':'الفروع'};
+function readBook(wb,file){
+  const out=[],w=[];
+  for(const name of wb.SheetNames){
+    const s=wb.Sheets[name];if(!s['!ref'])continue;const R=XLSX.utils.decode_range(s['!ref']),cell=(r,c)=>s[XLSX.utils.encode_cell({r,c})];
+    let hr=-1,I={};
+    for(let r=R.s.r;r<=Math.min(R.e.r,R.s.r+10)&&hr<0;r++){const m={};for(let c=R.s.c;c<=R.e.c;c++){const t=norm(cell(r,c)&&cell(r,c).v);if(!t)continue;const f=F.find(x=>[x[1],...(x[3]||[])].some(a=>norm(a)===t));if(f&&!(f[0] in m))m[f[0]]=c}
+      if('u' in m&&Object.keys(m).some(k=>!['u','mo','seg','city'].includes(k))){hr=r;I=m}}
+    if(hr<0)continue;
+    for(let r=hr+1;r<=R.e.r;r++){
+      const u=N((cell(r,I.u)||{}).v);if(!u||/^(المجموع|الاجمالي|الإجمالي|total)/i.test(u))continue;
+      const o={u,mo:'mo' in I?month(cell(r,I.mo)):''};
+      if('mo' in I&&!o.mo&&N((cell(r,I.mo)||{}).v))w.push(`${file}: شهر غير مفهوم عند ${u}`);
+      for(const k of ['seg','city'])if(k in I&&N((cell(r,I[k])||{}).v))o[k]=N(cell(r,I[k]).v);
+      for(const [k,lab,kind] of F){if((kind!=='n'&&kind!=='h')||!(k in I))continue;const v=value(cell(r,I[k]),kind);if(v===null)continue;if(isNaN(v)||v<0)w.push(`${u} — ${lab}: القيمة "${N(cell(r,I[k]).v)}" ما انحسبت`);else o[k]=v}
+      out.push(o);
+    }
+  }
+  return{out,w};
+}
+const readFile=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=e=>{try{ok(readBook(XLSX.read(e.target.result,{type:'array',cellNF:true}),f.name))}catch(x){no(x)}};r.onerror=()=>no(r.error);r.readAsArrayBuffer(f)});
+$('#f').addEventListener('change',async e=>{
+  const files=[...e.target.files];e.target.value='';if(!files.length)return;const bad=[];let got=0;
+  for(const f of files){try{const{out,w}=await readFile(f);if(!out.length){bad.push(f.name+' (ما فيه عمود "الفرع" أو فاضي)');continue}
+    out.forEach(o=>{const k=o.u.toLowerCase()+'|'+o.mo;ROWS.set(k,{...(ROWS.get(k)||{}),...o})});got+=out.length;warn.push(...w)}catch(x){bad.push(f.name+' ('+x.message+')')}}
+  warn=[...new Set(warn)];
+  $('#msg').textContent=(got?`انقرأ ${got} سطر. المحمّل: ${new Set([...ROWS.values()].map(o=>o.u.toLowerCase())).size} فرع/قسم.`:'ما انقرأ شي.')+(bad.length?' ملفات ما انقرأت: '+bad.join('، '):'')+(warn.length?` في ${warn.length} ملاحظة على البيانات (آخر التقرير).`:'');
+  if(got){fill();render()}
+});
+$('#clr').onclick=()=>{ROWS=new Map();warn=[];notes='';$('#res').hidden=true;$('#msg').textContent='انمسحت البيانات.'};
+function fill(){
+  const a=[...ROWS.values()],ms=[...new Set(a.map(o=>o.mo))].sort();
+  $('#fp').innerHTML='<option value="*">كل الأشهر</option>'+ms.map(m=>`<option value="${m}">${m||'بدون شهر'}</option>`).join('');$('#fp').value=ms[ms.length-1];
+  $('#fu').innerHTML='<option value="">الكل</option>'+[...new Set(a.map(o=>o.u))].sort().map(u=>`<option>${esc(u)}</option>`).join('');
+  $('#res').hidden=false;notes='';
+}
+/* ===== الحساب ===== */
+const heads=o=>o.male!=null||o.female!=null?(o.male||0)+(o.female||0):o.count!=null?o.count:null;
+const tot=(a,k)=>{const v=a.map(o=>k==='n'?heads(o):o[k]).filter(x=>x!=null);return v.length?v.reduce((x,y)=>x+y,0):null};
+function units(pm){
+  const sg=$('#fs').value,un=$('#fu').value;
+  const a=[...ROWS.values()].filter(o=>pm==='*'||o.mo===pm).sort((x,y)=>x.mo.localeCompare(y.mo));
+  const M=new Map();a.forEach(o=>{const k=o.u.toLowerCase();if(!M.has(k))M.set(k,[]);M.get(k).push(o)});
+  return [...M.values()].map(rows=>{
+    const last=k=>{for(let i=rows.length-1;i>=0;i--){const v=k==='n'?heads(rows[i]):rows[i][k];if(v!=null)return v}return null};
+    const x={u:rows[rows.length-1].u,rows,city:last('city')||'',seg:segOf(rows[0].u,last('seg')||''),n:last('n'),male:last('male'),female:last('female'),sal:last('sal'),tr:last('tr')};
+    ['hi','rs','lc','lv','hr','ot','ee','la',...LV].forEach(k=>x[k]=tot(rows,k));return x;
+  }).filter(x=>(!sg||x.seg===sg)&&(!un||x.u===un));
+}
+const DEF={to1:15,to2:25,ot1:12,ot2:20,la1:2,la2:4,ab1:0.5,ab2:1,ln1:5,ln2:10};
+const TL={to1:'الدوران السنوي %: مراقبة',to2:'الدوران السنوي %: خطر',ot1:'ساعات إضافية للموظف بالشهر: مراقبة',ot2:'ساعات إضافية للموظف بالشهر: خطر',la1:'خروج مبكر وتأخير: مراقبة',la2:'خروج مبكر وتأخير: خطر',ab1:'أيام مرضية وبدون راتب: مراقبة',ab2:'أيام مرضية وبدون راتب: خطر',ln1:'السلف من الرواتب %: مراقبة',ln2:'السلف من الرواتب %: خطر'};
+let T={...DEF};try{Object.assign(T,JSON.parse(localStorage.getItem('xoBr')||'{}'))}catch(e){}
+const IND=[['turn','الدوران الوظيفي (محوّل لسنوي)','%','to'],['ot','ساعات إضافية للموظف بالشهر',' س','ot'],['la','خروج مبكر وتأخير للموظف بالشهر',' س','la'],['ab','أيام مرضية وبدون راتب للموظف بالشهر',' يوم','ab'],['ln','السلف من الرواتب','%','ln']];
+/* each ratio uses only rows that have both its numbers; empty never counts as zero */
+function ratios(rows){
+  const r=(has,top,bot,mul)=>{const a=rows.filter(o=>has(o)&&bot(o)>0);if(!a.length)return null;return a.reduce((s,o)=>s+top(o),0)/a.reduce((s,o)=>s+bot(o),0)*mul};
+  const any=(...k)=>o=>k.some(x=>o[x]!=null),sum=(...k)=>o=>k.reduce((s,x)=>s+(o[x]||0),0);
+  return{turn:r(any('rs'),o=>o.rs,o=>Math.max(0,(heads(o)||0)-((o.hi||0)-o.rs)/2),1200),ot:r(any('ot'),o=>o.ot,heads,1),la:r(any('ee','la'),sum('ee','la'),heads,1),ab:r(any('sk','un'),sum('sk','un'),heads,1),ln:r(any('lv'),o=>o.lv,o=>o.sal||0,100)};
+}
+const st=(v,p)=>v==null?-1:v>T[p+'2']?2:v>T[p+'1']?1:0;
+const tag=s=>s<0?'<span class="st sx">لا بيانات</span>':`<span class="st s${s}">${['● جيد','▲ مراقبة','■ خطر'][s]}</span>`;
+const sh=v=>v==null?'—':f1(v);
+const table=(h,rows)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const sec=(t,b)=>`<h2>${t}</h2><div class="card">${b}</div>`;
+function bars(U,k){const a=U.filter(x=>x[k]>0).sort((a,b)=>b[k]-a[k]),m=Math.max(...a.map(x=>x[k]),1);return a.map(x=>`<div class="cr"><span class="n">${esc(x.u)}</span><span class="b"><i class="${x.seg==='الشركة الأم'?'p':''}" style="width:${x[k]/m*100}%"></i></span><span class="v">${f1(x[k])}</span></div>`).join('')||'<p class="hint">لا يوجد</p>'}
+let R=null;
+function compute(){
+  const pm=$('#fp').value,U=units(pm),rows=U.flatMap(x=>x.rows),K0=ratios(rows);
+  let prev=null;if(pm!=='*'&&pm){const[y,m]=pm.split('-').map(Number),p=new Date(Date.UTC(y,m-2,1)).toISOString().slice(0,7),P=units(p);if(P.length)prev=ratios(P.flatMap(x=>x.rows))}
+  const K=IND.map(([k,n,u,p])=>{const v=K0[k],q=prev&&prev[k];let ch='—';if(v!=null&&q!=null){const d=Math.round((v-q)*10)/10;ch=d?(d>0?'▲ ':'▼ ')+f1(Math.abs(d)):'ثابت'}return{k,n,u,p,v,ch,s:st(v,p)}});
+  const sum=k=>tot(U,k),leave=U.reduce((s,x)=>s+LV.reduce((a,k)=>a+(x[k]||0),0),0);
+  const rank=U.map(x=>{const r=ratios(x.rows);let sc=0,nd=0;const why=[];IND.forEach(([k,n,u,p])=>{const s=st(r[k],p);if(s<0){nd++;return}if(k==='turn'&&x.rs<2)return;if(s){sc+=s;why.push(`${n}: ${f1(r[k])}${u}`)}});return{...x,r,sc,why,nd,s:nd===IND.length?-1:sc>=4?2:sc?1:0}}).sort((a,b)=>b.sc-a.sc);
+  const worst=(k,p)=>rank.filter(x=>st(x.r[k],p)>0&&(k!=='turn'||x.rs>=2)).sort((a,b)=>b.r[k]-a.r[k]).slice(0,3).map(x=>x.u).join('، ');
+  const PLAN={turn:['ضبط الاستقالات','مقابلة خروج موثقة لكل مستقيل، ومقابلات بقاء بالفروع الأعلى، ومراجعة الرواتب والمناوبات.','مدير الموارد البشرية ومدير الفرع'],ot:['تخفيض العمل الإضافي','موافقة مسبقة على الإضافي، وإعادة توزيع المناوبات، ومقارنة تكلفته بتكلفة تعيين موظف.','مدير العمليات ومدير الفرع'],la:['ضبط الدوام','متابعة أسبوعية مع مدير الفرع، ومعرفة السبب (مواصلات، توقيت المناوبة)، وتطبيق اللائحة بعدالة.','مدير الفرع'],ab:['متابعة الإجازات المرضية وبدون راتب','تدقيق التوثيق ورصد التكرار، وتأمين بدلاء للفروع المتأثرة.','الموارد البشرية'],ln:['تنظيم السلف','سقف مكتوب للسلفة من الراتب، وسلفة واحدة قائمة، وجدول سداد، ومراجعة الأجور إذا تكرر الطلب.','المالية والموارد البشرية']};
+  const acts=K.filter(x=>x.s>0).sort((a,b)=>b.s-a.s).map(x=>{const[t,steps,owner]=PLAN[x.k],w=worst(x.k,x.p);return{s:x.s,t,steps,owner,why:`${x.n}: ${f1(x.v)}${x.u}${w?' — الأعلى: '+w:''}`,due:x.s===2?'30 يوم':'90 يوم',goal:`${T[x.p+'1']}${x.u} أو أقل`}});
+  const reds=K.filter(x=>x.s===2).length,yel=K.filter(x=>x.s===1).length,nod=K.filter(x=>x.s<0).length;
+  const ov=reds>=2?2:reds?1:nod>=3?-1:yel>=2?1:0;
+  const verdict={'-1':'البيانات غير كافية للحكم.',0:'المؤشرات المتوفرة ضمن الحدود.',1:'في مؤشرات لازم تنضبط قبل ما تكبر.',2:'الوضع يحتاج تدخل إداري خلال هذا الشهر.'}[ov];
+  const find=[`عدد الموظفين ${sh(sum('n'))} (ذكور ${sh(sum('male'))}، إناث ${sh(sum('female'))}). تعيينات ${sh(sum('hi'))}، استقالات ${sh(sum('rs'))}.`,`الرواتب ${sh(sum('sal'))}، المواصلات ${sh(sum('tr'))}، السلف ${sh(sum('lc'))} بقيمة ${sh(sum('lv'))}.`];
+  [['lv','أعلى قيمة سلف'],['rs','أكثر استقالات'],['ot','أكثر ساعات إضافية'],['ee','أكثر خروج مبكر']].forEach(([k,l])=>{const x=[...U].sort((a,b)=>(b[k]||0)-(a[k]||0))[0];if(U.length>1&&x&&x[k]>0)find.push(`${l}: ${x.u} (${f1(x[k])}).`)});
+  const q=[...warn];
+  IND.forEach(([k,n])=>{const need={turn:['rs'],ot:['ot'],la:['ee','la'],ab:['sk','un'],ln:['lv']}[k],base=k==='ln'?o=>o.sal>0:o=>heads(o)>0;const m=U.filter(x=>!x.rows.some(o=>base(o)&&need.some(f=>o[f]!=null)));if(m.length&&U.length)q.push(`${n}: بيانات ناقصة بـ ${m.length} من ${U.length} (${m.slice(0,6).map(x=>x.u).join('، ')}${m.length>6?'…':''})`)});
+  if(pm==='*'&&[...ROWS.values()].some(o=>!o.mo)&&new Set([...ROWS.values()].map(o=>o.mo)).size>1)q.push('في أسطر بلا شهر مخلوطة مع أسطر بشهر؛ اختار شهر واحد أو وحّد التعبئة.');
+  R={pm:pm==='*'?'كل الأشهر':pm||'بدون شهر محدد',scope:$('#fu').value||$('#fs').value||'كل الشركة',U,K,rank,acts,find,q,ov,verdict,sum,leave};
+}
+function dashboard(){
+  const{U,sum,leave}=R;
+  const kp=[['عدد الموظفين',sum('n')],['ذكور',sum('male')],['إناث',sum('female')],['تعيينات',sum('hi')],['استقالات',sum('rs')],['أيام الإجازات',U.some(x=>LV.some(k=>x[k]!=null))?leave:null],['عدد السلف',sum('lc')],['قيمة السلف',sum('lv')],['الرواتب',sum('sal')],['المواصلات',sum('tr')],['ساعات إضافية',sum('ot')],['خروج مبكر (ساعة)',sum('ee')]];
+  const lt=LV.map(k=>({u:LBL[k],k:tot(U,k)}));
+  $('#out').innerHTML=`<div class="kp">${kp.map(k=>`<div><b>${sh(k[1])}</b>${k[0]}</div>`).join('')}</div>`
+  +sec('الذكور والإناث لكل فرع',table(['الفرع','ذكور','إناث','العدد'],U.map(x=>[esc(x.u),sh(x.male),sh(x.female),sh(x.n)])))
+  +[['n','عدد الموظفين'],['sal','الرواتب'],['lv','قيمة السلف'],['lc','عدد السلف'],['rs','الاستقالات'],['an','الإجازات السنوية (يوم)'],['sk','الإجازات المرضية (يوم)'],['hr','الإجازات الساعية (ساعة)'],['ot','الساعات الإضافية'],['ee','الخروج المبكر (ساعة)'],['la','التأخير (ساعة)'],['tr','المواصلات']].map(([k,t])=>sec(t,bars(U,k))).join('')
+  +sec('الإجازات حسب النوع (أيام)',lt.some(x=>x.k!=null)?table(['النوع','الأيام'],lt.filter(x=>x.k!=null).map(x=>[x.u,f1(x.k)])):'<p class="hint">لا يوجد</p>');
+}
+function report(){
+  const{K,U,rank,sum}=R;
+  const app=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+  $('#rep').innerHTML=`<div class="row np" style="margin-bottom:10px">${app?'':'<button class="btn o" id="rp">طباعة / PDF</button>'}<button class="btn o" id="rh">مشاركة التقرير</button><button class="btn o" id="rx">تصدير إكسل</button></div><div id="doc">`
+  +`<div class="card"><h1>تقرير الإدارة — الموارد البشرية XO</h1><div class="sub">الشهر: ${esc(R.pm)} · النطاق: ${esc(R.scope)} · سري: للإدارة فقط</div></div>`
+  +sec('1. الخلاصة التنفيذية',`<p style="margin:0">${tag(R.ov)} <b>${R.verdict}</b></p><ul>${R.find.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)
+  +sec('2. المؤشرات',table(['المؤشر','القيمة','عن الشهر السابق','الحالة'],K.map(x=>[x.n,x.v==null?'—':f1(x.v)+x.u,x.ch,tag(x.s)])))
+  +sec('3. الفروع حسب أولوية المتابعة',table(['الفرع','العدد','الحالة','السبب'],rank.map(x=>[esc(x.u),sh(x.n),tag(x.s),esc(x.why.join('، ')||(x.nd===IND.length?'—':'ضمن الحدود'))+(x.nd&&x.nd<IND.length?` <span class="hint">(${x.nd} مؤشرات ناقصة)</span>`:'')])))
+  +sec('4. جدول الفروع',table(['الفرع','ذكور','إناث','استقالات','الرواتب','السلف','قيمة السلف'],U.map(x=>[esc(x.u),sh(x.male),sh(x.female),sh(x.rs),sh(x.sal),sh(x.lc),sh(x.lv)])))
+  +sec('5. خطة العمل',R.acts.map((a,i)=>`<div style="margin-bottom:12px">${tag(a.s)} <b>${i+1}. ${a.t}</b><div class="hint">${esc(a.why)}</div><div>${a.steps}</div><div class="hint">المسؤول: ${a.owner} · المهلة: ${a.due} · الهدف: ${a.goal}</div></div>`).join('')||'<p class="hint">ما في مؤشر متجاوز للحدود.</p>')
+  +sec('6. ملاحظات مدير الموارد البشرية والقرارات',`<textarea id="rn" placeholder="رأيك والقرارات المطلوبة...">${esc(notes)}</textarea>`)
+  +sec('المنهجية ونواقص البيانات',`<div class="hint">تقييم آلي حسب حدود داخلية قابلة للتعديل. الخانة الفاضية تعني لا بيانات، مو صفر. كل نسبة محسوبة على الفروع اللي بياناتها متوفرة. الدوران = الاستقالات ÷ متوسط العدد × 12. كل سطر يعتبر شهر واحد.</div><ul>${R.q.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)
+  +`</div><details class="card np"><summary>إعدادات حدود التقييم</summary>${Object.keys(DEF).map(k=>`<label class="th">${TL[k]}<input type="number" step="any" min="0" data-k="${k}" value="${T[k]}"></label>`).join('')}</details>`;
+  $('#rn').oninput=e=>notes=e.target.value;if($('#rp'))$('#rp').onclick=()=>window.print();$('#rh').onclick=share;$('#rx').onclick=excel;
+  document.querySelectorAll('input[data-k]').forEach(i=>i.onchange=()=>{const v=parseFloat(i.value);if(v>0)T[i.dataset.k]=v;try{localStorage.setItem('xoBr',JSON.stringify(T))}catch(e){}render();$('#rep details').open=true});
+}
+function render(){compute();$('#out').hidden=open;$('#rep').hidden=!open;$('#rb').textContent=open?'↩ رجوع للوحة':'📋 تقرير الإدارة';dashboard();report()}
+$('#rb').onclick=()=>{open=!open;render()};
+['fs','fu','fp'].forEach(i=>$('#'+i).addEventListener('change',()=>{notes='';render()}));
+const CAP=window.Capacitor&&Capacitor.Plugins;
+const b64=d=>{const u=typeof d==='string'?new TextEncoder().encode(d):new Uint8Array(d);let t='';for(let i=0;i<u.length;i+=8192)t+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(t)};
+async function saveFile(n,d){
+  try{
+    if(CAP&&CAP.Filesystem&&CAP.Share){const r=await CAP.Filesystem.writeFile({path:n,data:b64(d),directory:'CACHE'});return await CAP.Share.share({title:n,url:r.uri})}
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d]));a.download=n;a.click();
+  }catch(e){if(!e||e.code!=='declined')$('#msg').textContent='تعذّر الحفظ: '+(e&&(e.message||e.code||e))}
+}
+$('#tp').onclick=()=>{const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};const s=XLSX.utils.aoa_to_sheet([F.map(x=>x[1])]);s['!cols']=F.map(()=>({wch:18}));XLSX.utils.book_append_sheet(wb,s,'الفروع');saveFile('جدول-الفروع.xlsx',XLSX.write(wb,{type:'array',bookType:'xlsx'}))};
+function share(){const c=$('#doc').cloneNode(true),p=document.createElement('div');p.style.whiteSpace='pre-wrap';p.textContent=notes||'—';c.querySelector('textarea').replaceWith(p);
+  saveFile('تقرير-الإدارة.html',`<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تقرير الإدارة</title><style>${[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n')}</style></head><body><main><div id="rep">${c.innerHTML}</div></main></body></html>`)}
+function excel(){const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};const add=(n,a)=>{const s=XLSX.utils.aoa_to_sheet(a);s['!cols']=a[0].map(()=>({wch:24}));XLSX.utils.book_append_sheet(wb,s,n)};
+  const L=['جيد','مراقبة','خطر'],v=x=>x==null?'':Math.round(x*100)/100;
+  add('الخلاصة',[['البند','النص'],['الشهر',R.pm],['النطاق',R.scope],['التقييم',R.verdict],...R.find.map(x=>['نتيجة',x]),['ملاحظات',notes],...R.q.map(x=>['نقص بيانات',x])]);
+  add('المؤشرات',[['المؤشر','القيمة','التغير','الحالة'],...R.K.map(x=>[x.n,v(x.v),x.ch,L[x.s]||'لا بيانات'])]);
+  const keys=['male','female','n','hi','rs','sal','tr','lc','lv','hr',...LV,'ot','ee','la'];
+  add('الفروع',[['الفرع',...keys.map(k=>k==='n'?'العدد':LBL[k])],...R.U.map(x=>[x.u,...keys.map(k=>v(x[k]))])]);
+  add('خطة العمل',[['الإجراء','السبب','الخطوات','المسؤول','المهلة','الهدف'],...R.acts.map(a=>[a.t,a.why,a.steps,a.owner,a.due,a.goal])]);
+  saveFile('تقرير-الإدارة.xlsx',XLSX.write(wb,{type:'array',bookType:'xlsx'}))}
+</script>
+</body>
+</html>
